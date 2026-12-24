@@ -146,6 +146,13 @@ main{flex:1; padding: 4px 20px 100px; position:relative;}
   padding: 5px 12px; border-radius: 999px; font-weight:600;
   margin-bottom: 22px;
 }
+.affirmation-closing{
+  position:relative; z-index:1;
+  font-family: var(--font-display);
+  font-weight:500; font-size:17px; letter-spacing:.02em;
+  color: var(--ink-soft, var(--ink)); opacity:.85;
+  margin: 2px 0 10px;
+}
 .affirmation-text{
   position:relative; z-index:1;
   font-family: var(--font-display);
@@ -367,6 +374,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
         <div class="orb" id="orb"></div>
         <span class="cat-pill" id="todayCatPill"></span>
         <p class="affirmation-text" id="todayAffirmation"></p>
+        <p class="affirmation-closing">I am thriving.</p>
 
         <div class="divider"></div>
 
@@ -604,6 +612,39 @@ const SCHEDULED = [
 {date:'2026-12-29',id:'ny-2026-12-29',category:'growth',text:"The life I want and the habits I keep are in conflict. One of them has to change, and I am choosing the habit.",reflection:"Which one habit is working against the life you say you want?",action:"Decide now what you will do instead the first time that habit shows up in January."},
 {date:'2026-12-30',id:'ny-2026-12-30',category:'purpose',text:"I choose one direction for 2027 and let it decide what I say yes to.",reflection:"If 2027 had one theme, what would you want it to be?",action:"Write your theme for 2027 in one sentence and put it where you will see it every morning."},
 {date:'2026-12-31',id:'ny-2026-12-31',category:'gratitude',text:"I step into the new year at a pace I can keep, grateful for this year and held by grace.",reflection:"What do you want to be true of you on the last day of next year?",action:"Before midnight, thank God out loud for one specific thing from this year."},
+
+/* January 2027 */
+{date:'2027-01-01',id:'ny-2027-01-01',category:'purpose',text:"I commit my plans for 2027 to God and take the first step. One step is a real beginning.",reflection:"What is the first step your year is waiting for?",action:"Write that step down and do it before you sleep tonight."},
+{date:'2027-01-02',id:'ny-2027-01-02',category:'mindfulness',text:"A year is built from ordinary days, and this is one of them. I give it my attention instead of waiting for a better one.",reflection:"What does a good ordinary day look like for you?",action:"Write three things that would make today a good ordinary day, then do them in order."},
+{date:'2027-01-03',id:'ny-2027-01-03',category:'growth',text:"I start small enough to finish. Finished small things build the confidence big ones need.",reflection:"What have you postponed because you planned it too big?",action:"Cut that task down to 10 minutes and do it now."},
+{date:'2027-01-04',id:'ny-2027-01-04',category:'growth',text:"My life changes through the choices I repeat. I can choose one to repeat this week.",reflection:"Which choice, repeated daily, would change most of your year?",action:"Pick that choice and set a daily phone reminder for it."},
+{date:'2027-01-05',id:'ny-2027-01-05',category:'confidence',text:"I tell the truth about where I am and begin from there. A real starting point holds more than a flattering one.",reflection:"Where are you pretending to be further along than you are?",action:"Write one honest sentence about your current situation in your notes app."},
+{date:'2027-01-06',id:'ny-2027-01-06',category:'boundaries',text:"I make room before I make plans. Space in my week comes first.",reflection:"What fills your week that you no longer need?",action:"Remove one recurring commitment, or delete one app, today."},
+{date:'2027-01-07',id:'ny-2027-01-07',category:'gratitude',text:"I end the first week by looking at what I actually did. The record of a week is more reliable than my mood about it.",reflection:"What did you do this week that you would repeat?",action:"List three things you did this week and send one of them to a friend."},
+{date:'2027-01-08',id:'ny-2027-01-08',category:'growth',text:"A habit is a promise I keep with myself in small amounts.",reflection:"Which promise to yourself have you stopped believing?",action:"Make a promise you can keep in under five minutes and keep it today."},
+{date:'2027-01-09',id:'ny-2027-01-09',category:'growth',text:"I attach new habits to things I already do. A habit with a trigger already has somewhere to live.",reflection:"What do you do every single day without fail?",action:"Add a two-minute habit right after it, for example five slow breaths after you brush your teeth."},
+{date:'2027-01-10',id:'ny-2027-01-10',category:'purpose',text:"I prepare tonight for the person I will be tomorrow.",reflection:"What would make tomorrow morning easier?",action:"Lay out tomorrow's clothes, bag and phone charger before bed."},
+{date:'2027-01-11',id:'ny-2027-01-11',category:'resilience',text:"I count the days I showed up and release the ones I missed. The count shows my effort, and the misses are only information.",reflection:"How many days this month have you already shown up?",action:"Put a tick on your calendar for today, even if you only did a little."},
+{date:'2027-01-12',id:'ny-2027-01-12',category:'resilience',text:"When I miss a day, I return the next day. Returning is the habit.",reflection:"What usually stops you from restarting after a miss?",action:"Name that obstacle in one line and write one thing you will do when it appears."},
+{date:'2027-01-13',id:'ny-2027-01-13',category:'healing',text:"My body carries me through everything, so I look after it first.",reflection:"What has your body been asking for that you keep postponing?",action:"Drink two full glasses of water now and walk for 10 minutes today."},
+{date:'2027-01-14',id:'ny-2027-01-14',category:'purpose',text:"I plan carefully and wait calmly, trusting that God is working in what I cannot yet see.",reflection:"What are you waiting on that you keep trying to force?",action:"Pray about it for two minutes, then do the next small thing that is within your control."},
+{date:'2027-01-15',id:'ny-2027-01-15',category:'purpose',text:"Clarity comes from deciding. I make the one decision I have been avoiding.",reflection:"What decision has been taking up room in your mind?",action:"Decide it today, or set a date to decide by and write the date down."},
+{date:'2027-01-16',id:'ny-2027-01-16',category:'boundaries',text:"I say yes to fewer things so my yes means something.",reflection:"Which yes from last year did you give out of pressure?",action:"Decline one request today with a short, polite message."},
+{date:'2027-01-17',id:'ny-2027-01-17',category:'purpose',text:"My money, time and energy go where my values point.",reflection:"If someone tracked your last week, what would they say you value?",action:"Check last week's spending or screen time and circle one item that does not match your values."},
+{date:'2027-01-18',id:'ny-2027-01-18',category:'mindfulness',text:"A cluttered space makes a cluttered mind, so I clear one corner.",reflection:"Which corner of your space or phone bothers you every time you see it?",action:"Spend 15 minutes clearing one drawer, shelf or phone gallery."},
+{date:'2027-01-19',id:'ny-2027-01-19',category:'relationships',text:"I have the hard conversation this week instead of rehearsing it for another month.",reflection:"Which conversation do you keep rehearsing in your head?",action:"Send a message asking that person for a time to talk."},
+{date:'2027-01-20',id:'ny-2027-01-20',category:'mindfulness',text:"Fear rushes me, and wisdom can wait a night. I am learning to tell them apart.",reflection:"Which choice are you rushing or avoiding because of fear?",action:"Sleep on one decision tonight and write down how you feel about it in the morning."},
+{date:'2027-01-21',id:'ny-2027-01-21',category:'mindfulness',text:"Rest was built into creation, so I schedule it like any other appointment.",reflection:"When did you last rest without feeling guilty?",action:"Block one hour this weekend for rest and tell one person you will be unavailable."},
+{date:'2027-01-22',id:'ny-2027-01-22',category:'resilience',text:"Motivation visits and leaves. My routine stays, and it carries me through the days when I feel nothing.",reflection:"What did you do last year when motivation ran out?",action:"Do your chosen habit for just two minutes today, whatever your mood."},
+{date:'2027-01-23',id:'ny-2027-01-23',category:'resilience',text:"Boring progress is still progress. The repeated, unexciting work is usually what the visible results stand on.",reflection:"Which part of your goals is repetitive and quietly working?",action:"Do that repetitive task once today and write the date next to it."},
+{date:'2027-01-24',id:'ny-2027-01-24',category:'confidence',text:"I keep my word to myself, especially when no one is watching. Each kept promise makes the next one easier to believe.",reflection:"What did you promise yourself in the first week of the year?",action:"Find that promise and keep it again today."},
+{date:'2027-01-25',id:'ny-2027-01-25',category:'resilience',text:"Hard weeks come to everyone, and I can get through this one hour by hour.",reflection:"What is the next hour asking of you?",action:"Write down the next three hours of your day and focus only on the first."},
+{date:'2027-01-26',id:'ny-2027-01-26',category:'relationships',text:"I ask for help early, before I am worn out. People can only carry what I let them see.",reflection:"Who could carry one small piece of this with you?",action:"Ask one person for one specific piece of help today."},
+{date:'2027-01-27',id:'ny-2027-01-27',category:'gratitude',text:"I celebrate small finishes, because they feed the next effort. Marking a completed thing tells my mind that effort leads somewhere.",reflection:"What did you finish this month that you forgot to celebrate?",action:"Do one small celebration today, like a favourite snack or a call to a friend."},
+{date:'2027-01-28',id:'ny-2027-01-28',category:'healing',text:"I bring my tiredness to God before I bring it to everyone else.",reflection:"What have you been carrying alone?",action:"Write a short prayer listing what feels heavy and read it aloud once."},
+{date:'2027-01-29',id:'ny-2027-01-29',category:'growth',text:"I look back over January and see what grew. Some of it is visible, and some of it is the strength I used to get here.",reflection:"What is different about you compared with January 1?",action:"Write three lines: one win, one lesson, one thing to change in February."},
+{date:'2027-01-30',id:'ny-2027-01-30',category:'forgiveness',text:"I let go of what January did not deliver and keep what it taught me.",reflection:"What did you hope for this month that did not happen?",action:"Move one unfinished task to February and give it a specific date."},
+{date:'2027-01-31',id:'ny-2027-01-31',category:'gratitude',text:"January is done, and I carry its best habit into February.",reflection:"Which one habit from this month deserves to continue?",action:"Put that habit in your February calendar for the first week."},
 ];
 const BASE_COUNT = AFFIRMATIONS.length;
 AFFIRMATIONS.push(...SCHEDULED);
