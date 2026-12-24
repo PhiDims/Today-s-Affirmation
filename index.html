@@ -595,6 +595,20 @@ const AFFIRMATIONS = [
 {id:'growth-5',category:'growth',text:"Every version of me that got me here deserves some credit.",reflection:"What did the you of five years ago do that made today possible?",action:"Thank your past self today for one specific decision."},
 ];
 
+/* Dated entries: shown on their date; the rotating library above is the fallback for all other days. */
+const SCHEDULED = [
+{date:'2026-12-25',id:'ny-2026-12-25',category:'gratitude',text:"Today is a gift, and I receive it with thanks before I have earned anything.",reflection:"What would it look like to receive something good today without trying to repay it?",action:"Accept one kind gesture today and say thank you without apologising."},
+{date:'2026-12-26',id:'ny-2026-12-26',category:'growth',text:"This year taught me things about myself that no easier year could have.",reflection:"What did this year show you about your limits and your strength?",action:"Write down the one lesson from this year you most want to keep. One sentence is enough."},
+{date:'2026-12-27',id:'ny-2026-12-27',category:'healing',text:"I put down the pressure to have done more this year and pick up what I actually did.",reflection:"Which expectation of yourself from this year are you ready to stop carrying into the next?",action:"Write that expectation on a piece of paper and throw the paper away."},
+{date:'2026-12-28',id:'ny-2026-12-28',category:'relationships',text:"I carry into the new year the people who stayed and the lessons that cost me something.",reflection:"Who stayed with you this year, and have you told them what that meant?",action:"Send one message of thanks to someone who stayed. Name what they did."},
+{date:'2026-12-29',id:'ny-2026-12-29',category:'growth',text:"The life I want and the habits I keep are in conflict. One of them has to change, and I am choosing the habit.",reflection:"Which one habit is working against the life you say you want?",action:"Decide now what you will do instead the first time that habit shows up in January."},
+{date:'2026-12-30',id:'ny-2026-12-30',category:'purpose',text:"I choose one direction for 2027 and let it decide what I say yes to.",reflection:"If 2027 had one theme, what would you want it to be?",action:"Write your theme for 2027 in one sentence and put it where you will see it every morning."},
+{date:'2026-12-31',id:'ny-2026-12-31',category:'gratitude',text:"I step into the new year at a pace I can keep, grateful for this year and held by grace.",reflection:"What do you want to be true of you on the last day of next year?",action:"Before midnight, thank God out loud for one specific thing from this year."},
+];
+const BASE_COUNT = AFFIRMATIONS.length;
+AFFIRMATIONS.push(...SCHEDULED);
+
+
 /* ---------------- state / storage ---------------- */
 const LS = {
   fav: 'dg_favourites',
@@ -633,8 +647,8 @@ function catInfo(key){ return CATEGORIES.find(c=>c.key===key) || CATEGORIES[0]; 
 
 /* ---------------- today's affirmation ---------------- */
 const now = new Date();
-const todayIndex = dayOfYear(now) % AFFIRMATIONS.length;
-const todayAff = AFFIRMATIONS[todayIndex];
+const todayStr = todayISO();
+const todayAff = SCHEDULED.find(a=>a.date===todayStr) || AFFIRMATIONS[dayOfYear(now) % BASE_COUNT];
 
 /* ---------------- streak logic ---------------- */
 function updateStreak(){
