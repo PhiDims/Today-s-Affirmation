@@ -310,6 +310,8 @@ main{flex:1; padding: 4px 20px 100px; position:relative;}
   background: var(--bg-soft); color: var(--ink-soft); border: 1.6px solid transparent;
 }
 .theme-opt.active{ border-color: var(--sage); color: var(--sage-deep); }
+.about-row{ display:flex; align-items:center; gap:14px; }
+.about-photo{ width:56px; height:56px; border-radius:50%; object-fit:cover; flex:none; }
 .settings-note{ font-size:12px; color: var(--ink-faint); line-height:1.6; padding: 4px 4px 20px; }
 
 /* ============ BOTTOM NAV ============ */
@@ -477,7 +479,17 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
         </div>
       </div>
 
-      <p class="settings-note">Daily Grounding · a companion for intentional living.<br>New affirmations are added regularly — this library currently holds <span id="libCount"></span> unique reflections and grows toward a full year of 365.</p>
+      <div class="settings-group">
+        <div class="settings-row about-row">
+          <img class="about-photo" src="philip.jpg" alt="Philip Dimka" width="56" height="56">
+          <div>
+            <div class="label">From Philip Dimka</div>
+            <div class="desc">Clinical Psychologist, Trauma &amp; Play Therapist<br><a href="https://psychphidims.com" target="_blank" rel="noopener" style="color:inherit;">psychphidims.com</a></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="settings-note">Today’s Affirmation, a companion for intentional living.<br>New affirmations are added regularly. This library currently holds <span id="libCount"></span> reflections.</p>
     </section>
 
   </main>
@@ -797,48 +809,67 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight){
   lines.forEach((l,i)=> ctx.fillText(l, x, y + i*lineHeight));
   return lines.length;
 }
+const hostAvatar = new Image();
+hostAvatar.src = 'philip.jpg';
 function generateShareImage(aff){
   const canvas = document.getElementById('shareCanvas');
   const ctx = canvas.getContext('2d');
   const W = canvas.width, H = canvas.height;
   const color = getComputedStyle(document.documentElement).getPropertyValue('--cat-'+aff.category).trim() || '#6E8F72';
-
   const isDark = theme === 'dark';
-  ctx.fillStyle = isDark ? '#1E211B' : '#F6F2EA';
+  const ink = isDark ? '#F2F0EA' : '#14130F';
+  const soft = isDark ? '#9C978A' : '#6B665A';
+  const sans = 'Work Sans, Helvetica, Arial, sans-serif';
+
+  ctx.fillStyle = isDark ? '#000000' : '#FFFFFF';
   ctx.fillRect(0,0,W,H);
-
-  const grad = ctx.createRadialGradient(W/2, H*0.4, 40, W/2, H*0.4, 520);
-  grad.addColorStop(0, color + '55');
-  grad.addColorStop(1, 'transparent');
-  ctx.fillStyle = grad;
-  ctx.beginPath(); ctx.arc(W/2, H*0.4, 520, 0, Math.PI*2); ctx.fill();
-
-  ctx.textAlign = 'center';
   ctx.fillStyle = color;
-  ctx.font = '600 30px Work Sans, sans-serif';
-  ctx.fillText(catInfo(aff.category).label.toUpperCase(), W/2, 200);
+  ctx.fillRect(0,0,W,14);
 
-  ctx.fillStyle = isDark ? '#EFEAE0' : '#2C2A24';
-  ctx.font = 'italic 500 56px Fraunces, serif';
-  wrapText(ctx, aff.text, W/2, 400, W-180, 74);
+  // header: photo, name, handle
+  const ax = 90, ay = 240, ar = 62;
+  ctx.save();
+  ctx.beginPath(); ctx.arc(ax+ar, ay+ar, ar, 0, Math.PI*2); ctx.closePath(); ctx.clip();
+  if (hostAvatar.complete && hostAvatar.naturalWidth){
+    ctx.drawImage(hostAvatar, ax, ay, ar*2, ar*2);
+  } else {
+    ctx.fillStyle = color; ctx.fillRect(ax, ay, ar*2, ar*2);
+  }
+  ctx.restore();
+  ctx.textAlign = 'left';
+  ctx.fillStyle = ink;
+  ctx.font = '700 46px ' + sans;
+  ctx.fillText('Philip Dimka', ax+ar*2+30, ay+58);
+  ctx.fillStyle = soft;
+  ctx.font = '500 28px ' + sans;
+  ctx.fillText('@PsychPhiDims', ax+ar*2+30, ay+104);
 
-  ctx.font = '400 30px Work Sans, sans-serif';
-  ctx.fillStyle = isDark ? '#B9B3A4' : '#635E52';
-  ctx.fillText("Today's Affirmation", W/2, H-90);
+  // affirmation
+  ctx.fillStyle = ink;
+  ctx.font = '400 56px ' + sans;
+  const textTop = 520;
+  const n = wrapText(ctx, "Today\u2019s Affirmation: \u201C" + aff.text, 90, textTop, W-180, 78);
+  let y = textTop + n*78 + 30;
+  ctx.fillText('I am thriving.\u201D', 90, y);
+
+  // footer
+  ctx.fillStyle = soft;
+  ctx.font = 'italic 400 30px ' + sans;
+  ctx.fillText('Visit affirm.psychphidims.com to reflect & journal.', 90, H-100);
 
   return canvas;
 }
 async function shareAffirmation(aff){
   const canvas = generateShareImage(aff);
   canvas.toBlob(async (blob)=>{
-    const file = new File([blob], 'daily-grounding.png', { type:'image/png' });
+    const file = new File([blob], 'todays-affirmation.png', { type:'image/png' });
     if (navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
-      try{ await navigator.share({ files:[file], title:'Daily Grounding' }); return; }
+      try{ await navigator.share({ files:[file], title:"Today's Affirmation" }); return; }
       catch(e){ /* fall through to download */ }
     }
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url; a.download = 'daily-grounding.png'; a.click();
+    a.href = url; a.download = 'todays-affirmation.png'; a.click();
     URL.revokeObjectURL(url);
     showToast('Image saved');
   }, 'image/png');
